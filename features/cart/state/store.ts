@@ -1,7 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { persist, createJSONStorage, StateStorage } from 'zustand/middleware';
 import { CartState, CartItem } from '@/features/cart/state/types';
 
 /**
@@ -58,7 +58,9 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: 'cart-storage',
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createJSONStorage(() =>
+        typeof window !== 'undefined' ? sessionStorage : createNoopStorage(),
+      ),
       partialize: (state) => ({ items: state.items }),
       onRehydrateStorage: () => (state, error) => {
         if (error) {
@@ -69,3 +71,11 @@ export const useCartStore = create<CartState>()(
     }
   )
 );
+
+function createNoopStorage(): StateStorage {
+  return {
+    getItem: () => null,
+    setItem: () => undefined,
+    removeItem: () => undefined,
+  };
+}

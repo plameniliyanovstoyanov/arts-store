@@ -562,12 +562,6 @@ video {
 .relative {
   position: relative;
 }
-.sticky {
-  position: sticky;
-}
-.top-24 {
-  top: 6rem;
-}
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
@@ -650,20 +644,17 @@ video {
 .min-w-\[2rem\] {
   min-width: 2rem;
 }
-.min-w-\[6rem\] {
-  min-width: 6rem;
-}
 .min-w-\[4\.5rem\] {
   min-width: 4.5rem;
 }
 .max-w-6xl {
   max-width: 72rem;
 }
-.max-w-md {
-  max-width: 28rem;
-}
 .max-w-full {
   max-width: 100%;
+}
+.max-w-md {
+  max-width: 28rem;
 }
 .flex-1 {
   flex: 1 1 0%;
@@ -733,9 +724,6 @@ video {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.text-wrap {
-  text-wrap: wrap;
 }
 .break-words {
   overflow-wrap: break-word;

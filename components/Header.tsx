@@ -12,7 +12,7 @@ export function Header() {
   const totalItems = useCartStore(getTotalItems);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm p-4">
+    <header suppressHydrationWarning className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm p-4">
       <div className="max-w-6xl mx-auto px-4 lg:px-6">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="text-lg font-semibold text-slate-900 hover:text-violet-600 transition">

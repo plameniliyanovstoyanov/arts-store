@@ -1,7 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { persist, createJSONStorage, StateStorage } from 'zustand/middleware';
 
 interface LastProduct {
   id: number;
@@ -23,9 +23,19 @@ export const useNavigationHistory = create<NavigationState>()(
     }),
     {
       name: 'navigation-history',
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createJSONStorage(() =>
+        typeof window !== 'undefined' ? sessionStorage : createNoopStorage(),
+      ),
       partialize: (state) => ({ lastProduct: state.lastProduct }),
     },
   ),
 );
+
+function createNoopStorage(): StateStorage {
+  return {
+    getItem: () => null,
+    setItem: () => undefined,
+    removeItem: () => undefined,
+  };
+}
 
