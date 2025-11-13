@@ -12,7 +12,7 @@ export function CartSummary() {
   const totalPrice = useCartStore(getTotalPrice);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sticky top-24">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:sticky sm:top-24">
       <h2 className="text-xl font-semibold text-slate-900 mb-6">
         Order Summary
       </h2>
